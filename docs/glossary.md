@@ -650,3 +650,173 @@ An associated function that creates a `Weak<T>` reference from an `Rc<T>` withou
 A method that attempts to obtain an owning `Rc<T>` from a weak reference.
 
 It returns `Some(Rc<T>)` if the inner value still exists, or `None` if it has been dropped.
+
+## Concurrency
+
+The ability of multiple tasks to make progress independently during overlapping periods of time.
+
+## Parallelism
+
+The execution of multiple tasks simultaneously.
+
+## Process
+
+A running instance of a program that can contain one or more threads.
+
+## Thread
+
+An independent sequence of execution within a process.
+
+Threads within the same process can share memory and resources.
+
+## Main Thread
+
+The initial thread of a program that executes its `main()` function.
+
+## Spawned Thread
+
+A new thread created by an existing thread.
+
+In Rust, `thread::spawn()` creates a spawned thread that executes a closure.
+
+## Thread Scheduling
+
+The process of determining when and where threads execute.
+
+The execution order of concurrent threads is not guaranteed.
+
+## `JoinHandle<T>`
+
+A handle returned by `thread::spawn()` that represents a spawned thread.
+
+Its `join()` method waits for the thread to finish and retrieves its result.
+
+## Blocking Operation
+
+An operation that pauses the calling thread until a required condition is satisfied.
+
+Examples include `join()`, `recv()`, and `Mutex::lock()`.
+
+## Non-blocking Operation
+
+An operation that returns without waiting for a required resource or result to become available.
+
+For example, `try_recv()` attempts to receive a message without blocking.
+
+## Message Passing
+
+A communication model in which threads exchange values by sending messages instead of directly accessing shared mutable data.
+
+## Channel
+
+A communication mechanism that transfers values between senders and receivers.
+
+Rust provides channels through `std::sync::mpsc`.
+
+## MPSC
+
+Multiple producer, single consumer.
+
+A channel model that allows multiple senders to communicate with one receiver.
+
+## `Sender<T>`
+
+The transmitting end of a channel.
+
+Its `send()` method transfers a value through the channel.
+
+## `Receiver<T>`
+
+The receiving end of a channel.
+
+Its `recv()` method waits for an incoming value, while `try_recv()` attempts to receive without blocking.
+
+## Shared State
+
+Data that is accessible by multiple parts of a program, including multiple threads.
+
+Shared mutable state requires proper synchronization.
+
+## Synchronization
+
+The coordination of concurrent operations to ensure safe and consistent access to shared resources.
+
+## Mutual Exclusion
+
+A synchronization mechanism that allows only one thread at a time to access a protected resource.
+
+## `Mutex<T>`
+
+A synchronization type that protects a value through mutual exclusion.
+
+Threads must acquire its lock before accessing the protected data.
+
+## Lock
+
+A synchronization mechanism that controls access to a shared resource.
+
+A mutex lock provides exclusive access to its protected value.
+
+## `MutexGuard<T>`
+
+A guard returned after successfully acquiring a mutex lock.
+
+It provides access to the protected value and automatically releases the lock when dropped.
+
+## Mutex Poisoning
+
+A condition that may occur when a thread panics while holding a mutex lock.
+
+Subsequent attempts to acquire the lock return a poisoning error.
+
+## Atomic Operation
+
+An operation that appears indivisible to other threads.
+
+Atomic operations can be used to safely coordinate access to shared state.
+
+## Atomic Reference Counting
+
+Reference counting that uses atomic operations to safely update ownership counts across threads.
+
+## `Arc<T>`
+
+An atomically reference-counted smart pointer that supports shared ownership across threads when its inner type satisfies the required safety bounds.
+
+`Arc::clone()` creates another owner without deeply copying the inner value.
+
+## Thread Safety
+
+The property of code or data that allows it to be used correctly by multiple threads.
+
+## Data Race
+
+A situation in which multiple threads access the same memory concurrently, at least one access is a write, and the accesses are not properly synchronized.
+
+Safe Rust prevents data races.
+
+## Deadlock
+
+A situation in which threads cannot continue because they are waiting indefinitely for resources held by one another.
+
+## Marker Trait
+
+A trait with no methods that identifies a property or guarantee of a type.
+
+`Send` and `Sync` are examples of marker traits.
+
+## Auto Trait
+
+A trait that Rust automatically implements for eligible types based on their components and implementation.
+
+`Send` and `Sync` are auto traits.
+
+## `Send` Trait
+
+A marker trait indicating that ownership of a value can safely be transferred between threads.
+
+## `Sync` Trait
+
+A marker trait indicating that a type can safely be shared through immutable references across threads.
+
+A type `T` implements `Sync` if `&T` implements `Send`.

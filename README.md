@@ -7,8 +7,8 @@ This repository contains my Rust exercises and learning notes.
 
 ## Progress
 
-- **Completed:** Chapter 15 — Smart Pointers
-- **Next:** Chapter 16 — Fearless Concurrency
+- **Completed:** Chapter 16 — Fearless Concurrency
+- **Next:** Chapter 17 — Fundamentals of Asynchronous Programming
 
 ## Learning Notes
 
@@ -27,6 +27,7 @@ This repository contains my Rust exercises and learning notes.
 - [Chapter 13: Functional Language Features](docs/13-functional-language-features.md)
 - [Chapter 14: More About Cargo and Crates.io](docs/14-more-about-cargo-and-crates-io.md)
 - [Chapter 15: Smart Pointers](docs/15-smart-pointers.md)
+- [Chapter 16: Fearless Concurrency](docs/16-fearless-concurrency.md)
 - [Notes & Issues](docs/notes-and-issues.md)
 
 ## Exercises
