@@ -3,8 +3,8 @@ use std::time::Duration;
 pub async fn run() {
     let (tx, mut rx) = trpl::channel();
 
-    // Create a future for sending messages.
-    let tx_fut = async {
+    // Move sender ownership into the async block.
+    let tx_fut = async move {
         let vals = vec![
             String::from("hi"),
             String::from("from"),
@@ -18,13 +18,13 @@ pub async fn run() {
         }
     };
 
-    // Create a future for receiving messages.
+    // Receive messages until the channel is closed and empty.
     let rx_fut = async {
         while let Some(value) = rx.recv().await {
             println!("received '{value}'");
         }
     };
 
-    // Drive both futures concurrently.
+    // Run both futures concurrently.
     trpl::join(tx_fut, rx_fut).await;
 }
