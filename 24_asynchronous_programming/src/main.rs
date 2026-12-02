@@ -1,9 +1,14 @@
+mod task_examples;
 mod web_scraper;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
 
     trpl::block_on(async {
-        web_scraper::run(&args[1], &args[2]).await;
+        match args.len() {
+            1 => task_examples::run().await,
+            3 => web_scraper::run(&args[1], &args[2]).await,
+            _ => eprintln!("Usage: cargo run -- <url1> <url2>"),
+        }
     });
 }
