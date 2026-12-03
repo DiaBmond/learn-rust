@@ -3,6 +3,7 @@ mod task_examples;
 mod timeout_examples;
 mod web_scraper;
 mod yielding_examples;
+mod stream_examples;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -31,5 +32,8 @@ fn main() {
 
         println!("\n=== Timeout ===");
         timeout_examples::run().await;
+
+        println!("\n=== Stream ===");
+        stream_examples::run().await;
     });
 }
