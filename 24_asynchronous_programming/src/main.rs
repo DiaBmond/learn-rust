@@ -4,6 +4,7 @@ mod timeout_examples;
 mod web_scraper;
 mod yielding_examples;
 mod stream_examples;
+mod thread_async_examples;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -35,5 +36,8 @@ fn main() {
 
         println!("\n=== Stream ===");
         stream_examples::run().await;
+
+        println!("\n=== Thread Async ===");
+        thread_async_examples::run().await;
     });
 }
