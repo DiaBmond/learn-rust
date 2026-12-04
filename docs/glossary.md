@@ -820,3 +820,225 @@ A marker trait indicating that ownership of a value can safely be transferred be
 A marker trait indicating that a type can safely be shared through immutable references across threads.
 
 A type `T` implements `Sync` if `&T` implements `Send`.
+
+## Synchronous Programming
+
+A programming model in which operations execute sequentially and may block the calling thread until they complete.
+
+## Asynchronous Programming
+
+A programming model that allows operations to suspend while waiting for results, enabling other work to make progress.
+
+## CPU-bound Workload
+
+A workload whose performance is primarily limited by computational processing.
+
+Examples include video encoding, image processing, and complex calculations.
+
+## I/O-bound Workload
+
+A workload whose performance is primarily limited by waiting for input or output operations.
+
+Examples include network requests, database queries, and file operations.
+
+## Future
+
+A value representing a computation that may not have completed yet.
+
+Rust futures are lazy and must be polled to make progress.
+
+## `Future` Trait
+
+A trait defining the fundamental interface for asynchronous computations.
+
+Its associated type `Output` specifies the result produced when the future completes.
+
+## `async` Keyword
+
+A keyword used to define asynchronous functions and blocks that produce futures.
+
+## `async move`
+
+Syntax that creates an async block and captures values from its surrounding environment by value.
+
+## `.await`
+
+Syntax that waits for a future to complete and retrieves its output.
+
+Execution may suspend if the future is not ready.
+
+## Await Point
+
+A location in asynchronous code where execution may suspend while waiting for a future.
+
+## State Machine
+
+A computation model that stores its current state and transitions between states as execution progresses.
+
+Rust compiles async functions and blocks into state machines.
+
+## Async Runtime
+
+A library-level system responsible for scheduling asynchronous tasks, polling futures, and coordinating asynchronous operations.
+
+Tokio is an example of a Rust async runtime.
+
+## Executor
+
+The component of an async runtime responsible for polling and executing scheduled tasks.
+
+## Async Task
+
+A unit of asynchronous work managed by an async runtime.
+
+Multiple tasks can make progress concurrently on one or more threads.
+
+## Task Scheduling
+
+The process of determining which asynchronous tasks should execute and when they should be polled.
+
+## `block_on()`
+
+A runtime operation that drives a future to completion while blocking the calling thread.
+
+## `spawn_task()`
+
+A function provided by the `trpl` crate that schedules a new asynchronous task and returns a handle to it.
+
+## Async Channel
+
+A communication mechanism that supports asynchronous waiting for incoming messages.
+
+Async channels can be used to communicate between asynchronous tasks and synchronous threads.
+
+## Future Composition
+
+The process of combining multiple futures to create more complex asynchronous behavior.
+
+Examples include joining futures, racing futures, and implementing timeouts.
+
+## `join()`
+
+An asynchronous operation that waits for two futures to complete.
+
+## `join!` Macro
+
+A macro that waits for multiple futures whose number is known at compile time.
+
+## `join_all()`
+
+A function that combines a collection of futures and waits for all of them to complete.
+
+## `select()`
+
+An asynchronous operation that returns the result of the first future to complete among competing futures.
+
+## Cooperative Multitasking
+
+A scheduling model in which tasks voluntarily yield control to allow other tasks to make progress.
+
+## Yielding
+
+The process of returning execution control to the runtime so that other asynchronous work can execute.
+
+## `yield_now()`
+
+An asynchronous operation that gives the runtime an opportunity to schedule other work without requiring a fixed delay.
+
+## Starvation
+
+A situation in which a task is repeatedly prevented from making progress because other work occupies the available execution resources.
+
+## Timeout
+
+A time limit imposed on an operation.
+
+An async timeout can be implemented by racing a future against an asynchronous timer.
+
+## Stream
+
+An asynchronous sequence of values that may become available over time.
+
+Unlike a future, a stream can produce multiple items.
+
+## `Stream` Trait
+
+A trait defining the fundamental interface for asynchronous sequences.
+
+Its `poll_next()` method returns `Poll<Option<Self::Item>>`.
+
+## `StreamExt` Trait
+
+An extension trait that provides convenient methods for working with streams, such as `next()`.
+
+## Extension Trait
+
+A trait that adds convenient functionality to types implementing another trait.
+
+Extension traits can use blanket implementations to provide methods automatically.
+
+## Polling
+
+The process of driving a future and checking whether its result is ready.
+
+## `Poll<T>`
+
+An enum representing the readiness of an asynchronous computation.
+
+Its variants are `Ready(T)` and `Pending`.
+
+## `Poll::Ready`
+
+A variant indicating that an asynchronous result is available.
+
+## `Poll::Pending`
+
+A variant indicating that an asynchronous result is not yet available.
+
+## `Context`
+
+A type passed to polling methods that provides access to the information needed to coordinate future wakeups.
+
+## Wakeup
+
+A notification indicating that an asynchronous task should be scheduled for polling again.
+
+## Self-referential Type
+
+A type whose value contains references or pointers to its own internal data.
+
+Moving such a value may invalidate its internal references.
+
+## Pinning
+
+The process of establishing memory-location guarantees for a value that must remain at a stable address.
+
+## `Pin<P>`
+
+A wrapper around a pointer-like type that enforces pinning guarantees on the referenced value.
+
+The pointer itself may still be moved without moving the pinned value.
+
+## `Unpin` Trait
+
+A marker trait indicating that a type does not depend on pinning guarantees for its safety.
+
+Most ordinary Rust types automatically implement `Unpin`.
+
+## `!Unpin`
+
+Notation indicating that a type does not implement `Unpin`.
+
+Once pinned, such a value must respect pinning guarantees.
+
+## `pin!` Macro
+
+A macro that pins a value locally and produces a pinned mutable reference to it.
+
+## Worker Thread
+
+A thread responsible for executing work assigned by a runtime or scheduling system.
+
+## Work Stealing
+
+A scheduling technique in which workers take available tasks from other workers to improve workload distribution and resource utilization.

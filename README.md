@@ -1,4 +1,3 @@
-
 # Learn Rust
 
 I'm learning Rust by following [The Rust Programming Language](https://doc.rust-lang.org/stable/book/).
@@ -7,12 +6,11 @@ This repository contains my Rust exercises and learning notes.
 
 ## Progress
 
-- **Completed:** Chapter 16 — Fearless Concurrency
-- **Next:** Chapter 17 — Fundamentals of Asynchronous Programming
+- **Completed:** Chapter 17 — Fundamentals of Asynchronous Programming
+- **Next:** Chapter 18 — Object-Oriented Programming Features of Rust
 
 ## Learning Notes
 
-- [Documentation Index](docs/README.md)
 - [Glossary](docs/glossary.md)
 - [Chapter 3: Common Programming Concepts](docs/03-common-concepts.md)
 - [Chapter 4: Understanding Ownership](docs/04-ownership.md)
@@ -28,6 +26,7 @@ This repository contains my Rust exercises and learning notes.
 - [Chapter 14: More About Cargo and Crates.io](docs/14-more-about-cargo-and-crates-io.md)
 - [Chapter 15: Smart Pointers](docs/15-smart-pointers.md)
 - [Chapter 16: Fearless Concurrency](docs/16-fearless-concurrency.md)
+- [Chapter 17: Fundamentals of Asynchronous Programming](docs/17-asynchronous-programming.md)
 - [Notes & Issues](docs/notes-and-issues.md)
 
 ## Exercises
