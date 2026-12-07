@@ -1,5 +1,5 @@
 use object_oriented_programming::AveragedCollection;
-
+use object_oriented_programming::blog::Post;
 use object_oriented_programming::gui::{Button, Draw, Screen};
 
 struct SelectBox {
@@ -53,6 +53,52 @@ fn run_encapsulation_example() {
 
     println!("Average: {}", collection.average());
 }
+fn run_blog_example() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+    assert_eq!("", post.content());
+
+    // Request a review and approve once.
+    post.request_review();
+    post.approve();
+    assert_eq!("", post.content());
+
+    // Reject the post and reset approvals.
+    post.reject();
+    assert_eq!("", post.content());
+
+    // Approving a draft should have no effect.
+    post.approve();
+    assert_eq!("", post.content());
+
+    // Editing is allowed in the draft state.
+    post.add_text(". It was delicious!");
+    post.request_review();
+
+    // Editing should have no effect during review.
+    post.add_text(" This should not be added.");
+
+    // First approval should not publish the post.
+    post.approve();
+    assert_eq!("", post.content());
+
+    // Second approval should publish the post.
+    post.approve();
+    assert_eq!(
+        "I ate a salad for lunch today. It was delicious!",
+        post.content()
+    );
+
+    // Editing should have no effect after publication.
+    post.add_text(" This should not be added either.");
+    assert_eq!(
+        "I ate a salad for lunch today. It was delicious!",
+        post.content()
+    );
+
+    println!("{}", post.content());
+}
 
 fn main() {
     println!("=== Encapsulation ===");
@@ -60,4 +106,7 @@ fn main() {
 
     println!("\n=== Trait Objects ===");
     run_gui_example();
+
+    println!("\n=== State Pattern ===");
+    run_blog_example();
 }
