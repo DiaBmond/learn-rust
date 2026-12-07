@@ -1,3 +1,4 @@
+pub mod gui;
 #[derive(Default)]
 pub struct AveragedCollection {
     list: Vec<i32>,
