@@ -1,5 +1,6 @@
 use object_oriented_programming::AveragedCollection;
 use object_oriented_programming::blog::Post;
+use object_oriented_programming::blog_typed::Post as TypedPost;
 use object_oriented_programming::gui::{Button, Draw, Screen};
 
 struct SelectBox {
@@ -15,6 +16,20 @@ impl Draw for SelectBox {
             self.options, self.width, self.height
         );
     }
+}
+
+fn run_typed_blog_example() {
+    let mut post = TypedPost::new();
+
+    post.add_text("I ate a salad for lunch today");
+
+    let post = post.request_review();
+
+    let post = post.approve();
+
+    assert_eq!("I ate a salad for lunch today", post.content());
+
+    println!("{}", post.content());
 }
 
 fn run_gui_example() {
@@ -109,4 +124,7 @@ fn main() {
 
     println!("\n=== State Pattern ===");
     run_blog_example();
+
+    println!("\n=== Typestate Pattern ===");
+    run_typed_blog_example();
 }

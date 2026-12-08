@@ -1,4 +1,5 @@
 pub mod blog;
+pub mod blog_typed;
 pub mod gui;
 #[derive(Default)]
 pub struct AveragedCollection {
