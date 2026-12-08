@@ -10,6 +10,10 @@ pub struct PendingReviewPost {
     content: String,
 }
 
+pub struct FirstApprovedPost {
+    content: String,
+}
+
 impl Post {
     #[allow(clippy::new_ret_no_self)]
     pub fn new() -> DraftPost {
@@ -36,6 +40,20 @@ impl DraftPost {
 }
 
 impl PendingReviewPost {
+    pub fn approve(self) -> FirstApprovedPost {
+        FirstApprovedPost {
+            content: self.content,
+        }
+    }
+
+    pub fn reject(self) -> DraftPost {
+        DraftPost {
+            content: self.content,
+        }
+    }
+}
+
+impl FirstApprovedPost {
     pub fn approve(self) -> Post {
         Post {
             content: self.content,

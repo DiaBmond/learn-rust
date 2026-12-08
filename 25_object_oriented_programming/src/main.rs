@@ -23,16 +23,23 @@ fn run_typed_blog_example() {
 
     post.add_text("I ate a salad for lunch today");
 
+    // Request a review and approve once.
     let post = post.request_review();
+    let post = post.approve();
 
-    // Reject the post and return to the draft state.
+    // Reject the post after the first approval.
     let mut post = post.reject();
 
     // Edit the draft again.
     post.add_text(". It was delicious!");
 
-    // Request another review and approve the post.
+    // Request another review.
     let post = post.request_review();
+
+    // First approval.
+    let post = post.approve();
+
+    // Second approval.
     let post = post.approve();
 
     assert_eq!(
