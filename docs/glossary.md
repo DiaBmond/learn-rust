@@ -1042,3 +1042,236 @@ A thread responsible for executing work assigned by a runtime or scheduling syst
 ## Work Stealing
 
 A scheduling technique in which workers take available tasks from other workers to improve workload distribution and resource utilization.
+
+## Object-Oriented Programming (OOP)
+
+A programming paradigm that organizes software around
+objects containing data and behavior.
+
+Rust supports several object-oriented features through
+structs, enums, traits, and methods.
+
+## Object
+
+A value that combines data and behavior.
+
+In Rust, structs and enums can represent data, while
+implementation blocks define associated behavior.
+
+## Encapsulation
+
+The practice of hiding internal implementation details
+and providing controlled access through a public API.
+
+Rust supports encapsulation through modules and
+visibility rules.
+
+## Abstraction
+
+The practice of exposing essential behavior while
+hiding unnecessary implementation details.
+
+Traits provide a way to define shared behavioral
+abstractions in Rust.
+
+## Invariant
+
+A condition that must remain true for a value or
+data structure to be considered valid.
+
+Encapsulation helps maintain invariants by controlling
+how internal data can be modified.
+
+## Inheritance
+
+A mechanism that allows a type to inherit data or
+behavior from another type.
+
+Rust does not support traditional class-based
+inheritance.
+
+## Composition
+
+A design technique that builds complex types by
+combining smaller types and components.
+
+Composition provides an alternative to traditional
+inheritance.
+
+## Default Trait Implementation
+
+A method implementation provided directly within
+a trait definition.
+
+Types implementing the trait can use the default
+behavior or override it.
+
+## Polymorphism
+
+The ability to use different types through a common
+interface or abstraction.
+
+Rust supports polymorphism through generics and
+trait objects.
+
+## Parametric Polymorphism
+
+A form of polymorphism that allows code to operate
+on different types through generic type parameters.
+
+Rust supports parametric polymorphism through generics.
+
+## Runtime Polymorphism
+
+A form of polymorphism in which the concrete method
+implementation is selected at runtime.
+
+Rust supports runtime polymorphism through trait objects.
+
+## Static Dispatch
+
+A method resolution mechanism in which the concrete
+implementation is determined at compile time.
+
+Rust normally uses static dispatch with generics.
+
+## Dynamic Dispatch
+
+A method resolution mechanism in which the concrete
+implementation is determined at runtime.
+
+Rust uses dynamic dispatch when calling methods
+through trait objects.
+
+## Monomorphization
+
+The process of generating specialized implementations
+of generic code for concrete types during compilation.
+
+Monomorphization enables static dispatch for generics.
+
+## Virtual Method Table (Vtable)
+
+A table containing information used to dispatch
+methods to their concrete implementations at runtime.
+
+Rust uses vtables when performing dynamic dispatch
+through trait objects.
+
+## `dyn` Keyword
+
+A keyword used to declare a trait object.
+
+Examples include `&dyn Draw` and `Box<dyn Draw>`.
+
+## Dyn Compatibility
+
+A set of requirements that determines whether a trait
+can be used as a trait object.
+
+Dyn compatibility was previously known as object safety.
+
+## Homogeneous Collection
+
+A collection containing values of a single element type.
+
+For example, `Vec<Button>` contains values of type
+`Button`.
+
+## Heterogeneous Collection
+
+A collection that can represent values of different
+concrete types through a common abstraction.
+
+For example, `Vec<Box<dyn Draw>>` can contain boxed
+values of different types implementing `Draw`.
+
+## Delegation
+
+A design technique in which an object forwards an
+operation to another object responsible for performing it.
+
+In the State Pattern, a post delegates state-dependent
+behavior to its current state object.
+
+## Design Pattern
+
+A reusable design approach to a commonly encountered
+software design problem.
+
+Design patterns describe general solutions rather
+than specific implementations.
+
+## State
+
+The current condition of an object or system that
+determines its available behavior.
+
+For example, a blog post may be in a draft, pending
+review, or published state.
+
+## State Transition
+
+A change from one state to another according to
+defined rules.
+
+For example, requesting a review transitions a blog
+post from Draft to PendingReview.
+
+## State Pattern
+
+A behavioral design pattern that allows an object
+to change its behavior according to its internal state.
+
+Each state encapsulates its own behavior and
+state transitions.
+
+## `Option::take()`
+
+A method that removes the value from an `Option`
+and replaces it with `None`.
+
+It returns the previous `Option`, allowing ownership
+of its contained value to be transferred.
+
+## Typestate Pattern
+
+A design pattern that represents different states
+using distinct types.
+
+Each type exposes only the operations valid for
+its corresponding state.
+
+Rust's type system and ownership rules can enforce
+valid state transitions at compile time.
+
+## Consuming Method
+
+A method that takes ownership of its receiver.
+
+For example, a method accepting `self` can consume
+a non-Copy value and return a new value or type.
+
+## Variable Shadowing
+
+The process of declaring a new variable binding
+with the same name as an existing binding.
+
+Unlike reassignment, shadowing allows the new binding
+to have a different type.
+
+## Business Rule
+
+A constraint that defines valid behavior within
+an application's domain.
+
+For example, a blog post must receive two approvals
+before it can be published.
+
+## Compile-Time Guarantee
+
+A property enforced by the compiler before a program
+can execute.
+
+The Typestate Pattern can provide compile-time
+guarantees that prevent invalid state operations.
