@@ -25,9 +25,20 @@ fn run_typed_blog_example() {
 
     let post = post.request_review();
 
+    // Reject the post and return to the draft state.
+    let mut post = post.reject();
+
+    // Edit the draft again.
+    post.add_text(". It was delicious!");
+
+    // Request another review and approve the post.
+    let post = post.request_review();
     let post = post.approve();
 
-    assert_eq!("I ate a salad for lunch today", post.content());
+    assert_eq!(
+        "I ate a salad for lunch today. It was delicious!",
+        post.content()
+    );
 
     println!("{}", post.content());
 }
