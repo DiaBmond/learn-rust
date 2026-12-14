@@ -19,6 +19,9 @@ fn main() {
 
     println!("\n=== Closure Parameters ===");
     run_closure_parameters_example();
+
+    println!("\n=== Refutability ===");
+    run_refutability_example();
 }
 
 fn run_match_arms_example() {
@@ -130,4 +133,30 @@ fn run_closure_parameters_example() {
     points.iter().for_each(|&(x, y)| {
         println!("({x}, {y})");
     });
+}
+
+fn run_refutability_example() {
+    // Irrefutable variable pattern.
+    let x = 5;
+    println!("Variable binding: {x}");
+
+    // Irrefutable tuple pattern.
+    let (x, y) = (10, 20);
+    println!("Tuple binding: ({x}, {y})");
+
+    // Refutable pattern with a successful match.
+    print_option_value(Some(5));
+
+    // Refutable pattern with a failed match.
+    print_option_value(None);
+}
+
+fn print_option_value(value: Option<i32>) {
+    // Handle a failed match with an early return.
+    let Some(x) = value else {
+        println!("No value");
+        return;
+    };
+
+    println!("Matched value: {x}");
 }
