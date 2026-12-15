@@ -1275,3 +1275,184 @@ can execute.
 
 The Typestate Pattern can provide compile-time
 guarantees that prevent invalid state operations.
+
+## Pattern
+
+A syntax construct that describes the structure or values
+to match against a value.
+
+Patterns can contain literals, variable bindings, wildcards,
+and destructured data structures.
+
+## Variable Binding
+
+An association between a variable name and a value.
+
+A pattern can introduce new variable bindings by extracting
+values from a data structure.
+
+## Match Arm
+
+An individual branch of a match expression consisting of
+a pattern, an optional match guard, and an associated
+expression.
+
+## Exhaustiveness
+
+The property of a match expression covering every possible
+value of the matched type.
+
+Rust checks match exhaustiveness at compile time.
+
+## Catch-All Pattern
+
+A pattern that matches all remaining values in a match
+expression.
+
+A named catch-all pattern creates a binding, while `_`
+does not.
+
+## Destructuring
+
+The process of extracting individual components from a
+structured value using a pattern.
+
+For example:
+
+```rust
+let (x, y) = (10, 20);
+```
+
+## Refutability
+
+The property of a pattern describing whether it can fail
+to match a value of the corresponding type.
+
+## Irrefutable Pattern
+
+A pattern that matches every possible value of the
+corresponding type.
+
+For example, `let x = 5;` uses an irrefutable pattern.
+
+## Refutable Pattern
+
+A pattern that may fail to match a value.
+
+For example, `Some(x)` is refutable because it does not
+match `None`.
+
+## `let...else`
+
+A construct that allows a refutable pattern to be used
+in a let statement by providing a diverging else branch.
+
+Bindings remain available in the surrounding scope when
+the pattern matches.
+
+## Diverging Expression
+
+An expression that does not return normally to its
+surrounding execution context.
+
+Examples include `return`, `panic!`, and control flow
+expressions such as `break` and `continue`.
+
+## Literal Pattern
+
+A pattern that matches a specific literal value.
+
+For example, `5` matches the integer value `5`.
+
+## Named Variable Pattern
+
+A pattern that introduces a new variable binding.
+
+For example, `Some(x)` binds the value contained in
+the `Some` variant to a new variable named `x`.
+
+## Or-Pattern
+
+A pattern that matches any of several alternative
+patterns separated by `|`.
+
+For example, `1 | 3` matches either `1` or `3`.
+
+## Range Pattern
+
+A pattern that matches values within a specified range.
+
+For example, `1..=5` matches integer values from 1
+through 5, inclusive.
+
+## Struct Field Shorthand
+
+A shorter syntax used when a struct field name and
+its corresponding variable binding have the same name.
+
+For example, `Point { x, y }` is equivalent to
+`Point { x: x, y: y }` in a pattern.
+
+## Nested Pattern
+
+A pattern containing other patterns within its structure.
+
+For example, `Some(Some(x))` matches two nested
+`Some` variants and binds the innermost value.
+
+## Wildcard Pattern
+
+The `_` pattern, which matches any value without
+creating a variable binding.
+
+## Underscore-Prefixed Binding
+
+A variable binding whose name starts with an underscore.
+
+It suppresses unused-variable warnings but follows
+normal ownership and borrowing rules.
+
+For example, `_value` is still a variable binding,
+unlike the wildcard pattern `_`.
+
+## Partial Move
+
+An ownership transfer involving only part of a
+structured value.
+
+After a non-Copy field is moved, the original value
+cannot generally be used as a whole, although other
+unmoved fields may remain accessible.
+
+## Rest Pattern
+
+The `..` pattern used to ignore remaining parts of
+a structured value.
+
+For example, `(first, .., last)` binds the first and
+last tuple elements while ignoring the elements between
+them.
+
+## Match Guard
+
+An additional Boolean condition specified after a
+pattern in a match arm.
+
+The arm is selected only when both the pattern matches
+and the guard evaluates to `true`.
+
+## At Binding
+
+A pattern using the `@` operator to bind a value to
+a variable while testing it against another pattern.
+
+For example, `x @ 3..=7` binds a value to `x` only
+when it matches the specified range.
+
+## Let Chain
+
+A conditional construct that combines one or more
+let expressions with other Boolean conditions using
+`&&`.
+
+Let chains became stable in Rust 1.88 for Edition 2024.

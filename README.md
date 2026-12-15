@@ -6,8 +6,8 @@ This repository contains my Rust exercises and learning notes.
 
 ## Progress
 
-- **Completed:** Chapter 18 — Object-Oriented Programming Features of Rust
-- **Next:** Chapter 19 — Patterns and Matching
+- **Completed:** Chapter 19 — Patterns and Matching
+- **Next:** Chapter 20 — Advanced Features
 
 ## Learning Notes
 
@@ -28,6 +28,7 @@ This repository contains my Rust exercises and learning notes.
 - [Chapter 16: Fearless Concurrency](docs/16-fearless-concurrency.md)
 - [Chapter 17: Fundamentals of Asynchronous Programming](docs/17-asynchronous-programming.md)
 - [Chapter 18: Object-Oriented Programming Features of Rust](docs/18-object-oriented-programming.md)
+- [Chapter 19: Patterns and Matching](docs/19-patterns-and-matching.md)
 - [Notes & Issues](docs/notes-and-issues.md)
 
 ## Exercises
