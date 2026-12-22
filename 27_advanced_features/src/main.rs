@@ -30,6 +30,9 @@ fn main() {
 
     println!("\n=== Unsafe Traits ===");
     run_unsafe_trait_example();
+
+    println!("\n=== Unions ===");
+    run_union_example();
 }
 
 fn run_raw_pointer_example() {
@@ -203,4 +206,29 @@ fn run_unsafe_trait_example() {
 
     println!("Zeroed u32: {number}");
     println!("Zeroed bool: {flag}");
+}
+
+#[repr(C)]
+union Data {
+    integer: u32,
+    decimal: f32,
+}
+
+fn run_union_example() {
+    let mut data = Data { integer: 42 };
+
+    // SAFETY: The integer field was initialized.
+    unsafe {
+        println!("Integer: {}", data.integer);
+    }
+
+    // Writing to a union field is safe.
+    data.decimal = 3.5;
+
+    // SAFETY: The decimal field was initialized.
+    unsafe {
+        println!("Decimal: {}", data.decimal);
+    }
+
+    println!("Union size: {} bytes", std::mem::size_of::<Data>());
 }
