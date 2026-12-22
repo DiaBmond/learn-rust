@@ -1,9 +1,14 @@
+use std::slice;
+
 fn main() {
     println!("=== Raw Pointers ===");
     run_raw_pointer_example();
 
     println!("\n=== Unsafe Functions ===");
     run_unsafe_function_example();
+
+    println!("\n=== Safe Abstractions ===");
+    run_safe_abstraction_example();
 }
 
 fn run_raw_pointer_example() {
@@ -48,4 +53,44 @@ fn run_unsafe_function_example() {
 unsafe fn read_value(ptr: *const i32) -> i32 {
     // SAFETY: The caller must uphold the documented safety contract.
     unsafe { *ptr }
+}
+
+fn run_safe_abstraction_example() {
+    let mut numbers = [1, 2, 3, 4, 5, 6];
+
+    let (left, right) = split_at_mut(&mut numbers, 3);
+
+    assert_eq!(left, &[1, 2, 3]);
+    assert_eq!(right, &[4, 5, 6]);
+
+    println!("Left slice: {left:?}");
+    println!("Right slice: {right:?}");
+
+    // Modify both slices independently.
+    left[0] = 10;
+    right[0] = 40;
+
+    println!("Original array: {numbers:?}");
+}
+
+/// Splits a mutable slice into two non-overlapping mutable slices.
+///
+/// # Panics
+///
+/// Panics if `mid` is greater than the slice length.
+fn split_at_mut(values: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
+    let len = values.len();
+    let ptr = values.as_mut_ptr();
+
+    assert!(mid <= len);
+
+    // SAFETY: The pointer comes from a valid mutable slice.
+    // The bounds check ensures that both resulting slices
+    // are within the original allocation and do not overlap.
+    unsafe {
+        (
+            slice::from_raw_parts_mut(ptr, mid),
+            slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
 }
