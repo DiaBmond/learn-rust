@@ -27,6 +27,9 @@ fn main() {
 
     println!("\n=== Static Variables ===");
     run_static_variable_example();
+
+    println!("\n=== Unsafe Traits ===");
+    run_unsafe_trait_example();
 }
 
 fn run_raw_pointer_example() {
@@ -172,4 +175,32 @@ unsafe fn add_to_count(inc: u32) {
     unsafe {
         COUNTER += inc;
     }
+}
+
+/// A type that can be safely initialized with zeroed memory.
+///
+/// # Safety
+///
+/// An all-zero byte pattern must represent a valid value
+/// of the implementing type.
+unsafe trait Zeroable: Copy {}
+
+// SAFETY: An all-zero byte pattern represents 0.
+unsafe impl Zeroable for u32 {}
+
+// SAFETY: An all-zero byte pattern represents false.
+unsafe impl Zeroable for bool {}
+
+fn zero_value<T: Zeroable>() -> T {
+    // SAFETY: The Zeroable trait guarantees that
+    // an all-zero byte pattern is valid for T.
+    unsafe { std::mem::zeroed() }
+}
+
+fn run_unsafe_trait_example() {
+    let number: u32 = zero_value();
+    let flag: bool = zero_value();
+
+    println!("Zeroed u32: {number}");
+    println!("Zeroed bool: {flag}");
 }
