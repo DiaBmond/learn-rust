@@ -1,4 +1,11 @@
+use std::ffi::c_int;
 use std::slice;
+
+// SAFETY: The declaration matches the C standard library's
+// abs function signature and ABI.
+unsafe extern "C" {
+    fn abs(input: c_int) -> c_int;
+}
 
 fn main() {
     println!("=== Raw Pointers ===");
@@ -9,6 +16,9 @@ fn main() {
 
     println!("\n=== Safe Abstractions ===");
     run_safe_abstraction_example();
+
+    println!("\n=== Foreign Function Interface ===");
+    run_ffi_example();
 }
 
 fn run_raw_pointer_example() {
@@ -93,4 +103,29 @@ fn split_at_mut(values: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
             slice::from_raw_parts_mut(ptr.add(mid), len - mid),
         )
     }
+}
+
+fn run_ffi_example() {
+    // SAFETY: The absolute value of -3 is representable as c_int.
+    let result = unsafe { abs(-3) };
+
+    println!("Absolute value according to C: {result}");
+
+    println!(
+        "Absolute value through safe wrapper: {}",
+        absolute_value(-10)
+    );
+}
+
+/// Returns the absolute value using the C standard library.
+///
+/// # Panics
+///
+/// Panics if the absolute value cannot be represented as c_int.
+fn absolute_value(input: c_int) -> c_int {
+    assert!(input != c_int::MIN);
+
+    // SAFETY: The bounds check ensures that the absolute
+    // value is representable as c_int.
+    unsafe { abs(input) }
 }
