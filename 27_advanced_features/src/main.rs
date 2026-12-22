@@ -1,5 +1,10 @@
 use std::ffi::c_int;
 use std::slice;
+use std::sync::atomic::{AtomicU32, Ordering};
+
+static HELLO_WORLD: &str = "Hello, world!";
+static mut COUNTER: u32 = 0;
+static ATOMIC_COUNTER: AtomicU32 = AtomicU32::new(0);
 
 // SAFETY: The declaration matches the C standard library's
 // abs function signature and ABI.
@@ -19,6 +24,9 @@ fn main() {
 
     println!("\n=== Foreign Function Interface ===");
     run_ffi_example();
+
+    println!("\n=== Static Variables ===");
+    run_static_variable_example();
 }
 
 fn run_raw_pointer_example() {
@@ -128,4 +136,40 @@ fn absolute_value(input: c_int) -> c_int {
     // SAFETY: The bounds check ensures that the absolute
     // value is representable as c_int.
     unsafe { abs(input) }
+}
+
+fn run_static_variable_example() {
+    // Access an immutable static variable.
+    println!("Immutable static: {HELLO_WORLD}");
+
+    // SAFETY: No other thread accesses COUNTER,
+    // and no references to COUNTER exist.
+    unsafe {
+        add_to_count(3);
+        add_to_count(2);
+
+        let count = COUNTER;
+        println!("Mutable static counter: {count}");
+    }
+
+    // Modify a static counter using atomic operations.
+    ATOMIC_COUNTER.fetch_add(3, Ordering::Relaxed);
+    ATOMIC_COUNTER.fetch_add(2, Ordering::Relaxed);
+
+    let count = ATOMIC_COUNTER.load(Ordering::Relaxed);
+
+    println!("Atomic counter: {count}");
+}
+
+/// Increments the mutable static counter.
+///
+/// # Safety
+///
+/// The caller must ensure exclusive access to COUNTER
+/// during the operation.
+unsafe fn add_to_count(inc: u32) {
+    // SAFETY: The caller guarantees exclusive access.
+    unsafe {
+        COUNTER += inc;
+    }
 }
