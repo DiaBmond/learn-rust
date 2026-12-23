@@ -23,7 +23,12 @@ fn main() {
     run_safe_abstraction_example();
 
     println!("\n=== Foreign Function Interface ===");
-    run_ffi_example();
+
+    if cfg!(miri) {
+        println!("Skipping external C function calls under Miri.");
+    } else {
+        run_ffi_example();
+    }
 
     println!("\n=== Static Variables ===");
     run_static_variable_example();
@@ -231,4 +236,47 @@ fn run_union_example() {
     }
 
     println!("Union size: {} bytes", std::mem::size_of::<Data>());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn split_at_middle() {
+        let mut numbers = [1, 2, 3, 4];
+
+        let (left, right) = split_at_mut(&mut numbers, 2);
+
+        assert_eq!(left, &[1, 2]);
+        assert_eq!(right, &[3, 4]);
+
+        left[0] = 10;
+        right[0] = 30;
+
+        assert_eq!(numbers, [10, 2, 30, 4]);
+    }
+
+    #[test]
+    fn split_at_boundaries() {
+        let mut numbers = [1, 2, 3];
+
+        let (left, right) = split_at_mut(&mut numbers, 0);
+
+        assert!(left.is_empty());
+        assert_eq!(right, &[1, 2, 3]);
+
+        let (left, right) = split_at_mut(&mut numbers, 3);
+
+        assert_eq!(left, &[1, 2, 3]);
+        assert!(right.is_empty());
+    }
+
+    #[test]
+    #[should_panic]
+    fn split_out_of_bounds() {
+        let mut numbers = [1, 2, 3];
+
+        split_at_mut(&mut numbers, 4);
+    }
 }
